@@ -92,6 +92,6 @@ jobs:
         with:
           name: source-code-bundle
           path: |
-            .
+            ./html
             !.git
           retention-days: 5
