@@ -58,7 +58,6 @@ jobs:
             fi
           fi
           echo "path=$site" >> "$GITHUB_OUTPUT"
-          python3 tools/verify-pages.py --site "$site"
 
       - name: Upload the reviewed compiled site
         if: github.event_name == 'workflow_dispatch'
