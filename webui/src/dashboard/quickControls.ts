@@ -1,0 +1,40 @@
+import type { PageTemplate } from '../data/templates'
+import { templatesForResolution } from '../data/templates'
+import { canvasSizeForScreen } from '../protocol/screen'
+import { selectDashboardTemplates } from '../../../packages/inktag-client-core/src/templates'
+import { imageSlotContentTypeLabels, type DeviceCapabilities, type FirmwareActivation, type ImageStoreInfo, type ImageStoreItem, type ScreenConfig } from '../types'
+
+/** Firmware reports current backend/profile eligibility, not a controller-name guess. */
+export function clockPartialRefreshAvailable(capabilities: DeviceCapabilities, activation: FirmwareActivation) {
+  return capabilities.clockPartialRefresh === true && activation.phase === 'active' && activation.edition === 'advanced'
+}
+
+export function canStartSlideshow(imageStoreSupported: boolean, info: ImageStoreInfo | null) {
+  return imageStoreSupported && Boolean(info && info.playable > 0)
+}
+
+export function slideshowImageCount(items: ImageStoreItem[]) {
+  return items.filter((item) => item.compatible && item.contentType === 'image').length
+}
+
+export function dashboardStoredPages(items: ImageStoreItem[]) {
+  const counts = new Map<string, number>()
+  return items.filter((item) => item.compatible && item.contentType !== 'image').map((item) => {
+    const index = (counts.get(item.contentType) || 0) + 1
+    counts.set(item.contentType, index)
+    return { item, label: `${imageSlotContentTypeLabels[item.contentType]} ${index}` }
+  })
+}
+
+export function calendarCountdownSupported(screen: ScreenConfig | null) {
+  if (!screen) return false
+  const size = canvasSizeForScreen(screen)
+  return Math.max(size.width, size.height) >= 400
+}
+
+/** Default to a common 4.2-inch layout until a device reports its visible area. */
+export function dashboardTemplates(screen: ScreenConfig | null): PageTemplate[] {
+  const { width, height } = screen ? canvasSizeForScreen(screen) : { width: 400, height: 300 }
+  const templates = templatesForResolution(width, height).filter(template => template.width === width && template.height === height)
+  return selectDashboardTemplates(templates, Boolean(screen))
+}
