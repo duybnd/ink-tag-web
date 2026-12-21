@@ -37,6 +37,7 @@ jobs:
         run: |
           mkdir -p dist/standalone
           cp -a ../html/index.html ../html/assets dist/standalone/
+          node tools/verify-builds.mjs
       - name: Build WebUI from source when dist is absent
         if: hashFiles('webui/package-lock.json') != '' && hashFiles('webui/dist/static/index.html') == ''
         working-directory: webui
