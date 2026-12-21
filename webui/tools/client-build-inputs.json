@@ -1,12 +1,8 @@
 {
-  "directories": ["src", "public", "../packages/inktag-client-core/src", "../packages/inktag-editor-core/src"],
+  "directories": ["src", "public"],
   "excludedDirectories": ["public/.local", "public/layouts-generated"],
   "normalizeTextLineEndings": true,
   "files": [
-    {"path": "../protocol/release-baseline-v1.json", "name": "protocol/release-baseline-v1.json"},
-    {"path": "../cli/src/inktag_cli/_assets/fontRoles.js", "name": "cli-font-assets/fontRoles.js"},
-    {"path": "../cli/src/inktag_cli/_assets/nativePreview.js", "name": "cli-font-assets/nativePreview.js"},
-    {"path": "../cli/src/inktag_cli/_assets/nativePreviewWasm.js", "name": "cli-font-assets/nativePreviewWasm.js"},
     {"path": "package.json", "name": "package.json"},
     {"path": "package-lock.json", "name": "package-lock.json"},
     {"path": "vite.config.ts", "name": "vite.config.ts"},
